@@ -74,6 +74,9 @@
     .text-actions .button { flex: 1; }
     .notice { margin-top: 18px; padding: 13px 15px; border: 1px solid #d7b96735; border-radius: 13px; background: #d7b9670c; color: #d4c9a5; font-size: 12px; line-height: 1.55; }
     footer { margin-top: 22px; color: #818094; text-align: center; font-size: 11px; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .contact-link { border: 1px solid #ffffff18; border-radius: 11px; padding: 9px 12px; color: #d4c5ff; background: #191a27; text-decoration: none; font-size: 12px; }
+    .contact-link:hover { border-color: #a78bfa; background: #222033; }
 
     @media (max-width: 760px) {
       .shell { width: min(100% - 22px, 540px); padding-top: 18px; }
@@ -139,6 +142,10 @@
     </div>
 
     <div class="notice"><b>Important:</b> This is a demo, not a complete sign-language translator. It only guesses a few still handshapes; it cannot understand sentences, motion signs, facial expressions, or reliably distinguish every signer.</div>
+    <nav class="contact-links" aria-label="Contact">
+      <a class="contact-link" href="https://instagram.com/mr_faizux1" target="_blank" rel="noopener noreferrer">Instagram · @mr_faizux1</a>
+      <a class="contact-link" href="https://wa.me/919235208493" target="_blank" rel="noopener noreferrer">WhatsApp · +919235208493</a>
+    </nav>
     <footer>Camera processing runs locally in this page. Hand-tracking files load from Google’s MediaPipe CDN.</footer>
   </main>
 
