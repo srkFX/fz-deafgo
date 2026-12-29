@@ -62,6 +62,8 @@
     .primary:hover { filter: brightness(1.12) saturate(1.1); }
     .secondary { background: linear-gradient(120deg, #34244f, #272348); border: 1px solid #ffffff20; }
     .secondary:hover { background: linear-gradient(120deg, #4a2c69, #35306a); }
+    .talk-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0 4px; color: #f1d8ff; font-size: 12px; }
+    .talk-toggle input { width: 17px; height: 17px; margin: 0; accent-color: #db55ff; }
     button:disabled { cursor: not-allowed; opacity: .45; }
 
     .side { display: grid; align-content: start; gap: 18px; }
@@ -120,6 +122,7 @@
           <button id="startButton" class="button primary" type="button">Start camera</button>
           <button id="stopButton" class="button secondary" type="button" disabled>Stop camera</button>
           <button id="addButton" class="button secondary" type="button" disabled>Add letter</button>
+          <label class="talk-toggle"><input id="autoTalk" type="checkbox"><span>Speak recognized letters live</span></label>
         </div>
       </section>
 
@@ -129,7 +132,7 @@
           <div class="letter" aria-live="polite">
             <div><strong id="letter">—</strong><br><small id="confidence">Show one hand to the camera</small></div>
           </div>
-          <p>Experimental static handshape guesses: A, B, I, L, V, and Y. Hold a clear pose, then choose <b>Add letter</b> to build text.</p>
+          <p>Experimental static handshape guesses: A, B, I, L, V, and Y. Turn on <b>Speak recognized letters live</b> to append and speak each steady pose.</p>
         </section>
         <section class="card panel">
           <h2>Text to speak</h2>
@@ -172,6 +175,8 @@
     let currentLetter = "";
     let lastGuess = "";
     let stableSince = 0;
+    let spokenForGesture = false;
+    const autoTalk = document.querySelector("#autoTalk");
 
     const fingerChains = [
       [5, 6, 8],   // index: MCP, PIP, tip
@@ -254,17 +259,27 @@
           currentLetter = guess;
           letterOutput.textContent = guess || "—";
           confidence.textContent = guess ? "Hold steady, then add the letter" : "Handshape not in this demo";
-          addButton.disabled = !guess;
+          addButton.disabled = !guess || autoTalk.checked;
           if (guess && guess === lastGuess) {
-            if (performance.now() - stableSince > 500) statusText.textContent = `Hand found · ${guess}`;
+            if (performance.now() - stableSince > 700) {
+              statusText.textContent = `Hand found · ${guess}`;
+              if (autoTalk.checked && !spokenForGesture) {
+                message.value += guess;
+                speakText(guess);
+                spokenForGesture = true;
+                statusText.textContent = `Speaking letter ${guess}`;
+              }
+            }
           } else {
             lastGuess = guess;
             stableSince = performance.now();
+            spokenForGesture = false;
           }
         } else {
           context.clearRect(0, 0, canvas.width, canvas.height);
           currentLetter = "";
           lastGuess = "";
+          spokenForGesture = false;
           letterOutput.textContent = "—";
           confidence.textContent = "Show one hand to the camera";
           statusText.textContent = "Camera is on · no hand found";
@@ -320,6 +335,7 @@
       confidence.textContent = "Show one hand to the camera";
       currentLetter = "";
       lastGuess = "";
+      spokenForGesture = false;
       startButton.disabled = false;
       stopButton.disabled = true;
       addButton.disabled = true;
@@ -330,22 +346,34 @@
     addButton.addEventListener("click", () => {
       if (currentLetter) message.value += currentLetter;
     });
+    autoTalk.addEventListener("change", () => {
+      if (autoTalk.checked && !("speechSynthesis" in window)) {
+        autoTalk.checked = false;
+        statusText.textContent = "Live speech is not supported in this browser";
+      }
+      addButton.disabled = autoTalk.checked || !currentLetter;
+    });
     document.querySelector("#clearButton").addEventListener("click", () => {
       message.value = "";
       message.focus();
     });
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        statusText.textContent = "Speech output is not supported in this browser";
+        return false;
+      }
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      return true;
+    }
+
     document.querySelector("#speakButton").addEventListener("click", () => {
       const text = message.value.trim();
       if (!text) {
         message.focus();
         return;
       }
-      if (!("speechSynthesis" in window)) {
-        statusText.textContent = "Speech output is not supported in this browser";
-        return;
-      }
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      speakText(text);
     });
     window.addEventListener("pagehide", stopCamera);
   </script>
