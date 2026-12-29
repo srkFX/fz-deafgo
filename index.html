@@ -111,7 +111,7 @@
         <div class="brand-mark" aria-hidden="true">FZ</div>
         <div>
           <h1>FZ-Deafgo</h1>
-          <p class="subtitle">Sign, speak & meet · India</p>
+          <p class="subtitle">Silent sign-first video chat · India</p>
         </div>
       </div>
       <div class="privacy">Peer-to-peer video · camera stays with you</div>
@@ -119,7 +119,7 @@
 
     <section class="card room-card" aria-label="Meeting controls">
       <div class="room-head">
-        <h2>Start a free video meet</h2>
+        <h2>Start a free sign-first video meet</h2>
         <div id="status" class="status" aria-live="polite"><span class="dot"></span><span id="statusText">Not connected</span></div>
       </div>
       <div class="room-fields">
@@ -133,6 +133,7 @@
         <button id="leaveButton" class="button danger" type="button" disabled>Leave meeting</button>
         <button id="micButton" class="button secondary" type="button" disabled>Mute mic</button>
         <button id="cameraButton" class="button secondary" type="button" disabled>Turn camera off</button>
+        <label class="toggle"><input id="audioOnJoin" type="checkbox"><span>Join with microphone (optional)</span></label>
         <label class="toggle"><input id="captionsToggle" type="checkbox" disabled><span>English voice captions</span></label>
       </div>
     </section>
@@ -177,7 +178,7 @@
       </aside>
     </div>
 
-    <div class="notice"><b>About this demo:</b> Video calls use WebRTC and are peer-to-peer; your video is not relayed by this app's signaling server. English captions use your browser's speech-recognition service when enabled and may be unavailable in some browsers. The hand helper only guesses a few static shapes; it does not translate ISL, motion signs, or facial expressions.</div>
+    <div class="notice"><b>Sign-first, not interpreter service:</b> Talk face-to-face with your webcam; a microphone is optional. Calls use peer-to-peer WebRTC, and video is not relayed by this app's signaling server. English voice captions are optional and use your browser's speech-recognition service, which may process microphone audio. The hand helper only guesses a few static shapes; it does not translate ISL, motion signs, or facial expressions. For qualified ISL interpretation or an official relay call, contact a dedicated provider.</div>
     <nav class="contact-links" aria-label="Contact">
       <a class="contact-link" href="https://instagram.com/mr_faizux1" target="_blank" rel="noopener noreferrer">Instagram · @mr_faizux1</a>
       <a class="contact-link" href="https://wa.me/919235208493" target="_blank" rel="noopener noreferrer">WhatsApp · +919235208493</a>
@@ -200,6 +201,7 @@
     const leaveButton = document.querySelector("#leaveButton");
     const micButton = document.querySelector("#micButton");
     const cameraButton = document.querySelector("#cameraButton");
+    const audioOnJoin = document.querySelector("#audioOnJoin");
     const captionsToggle = document.querySelector("#captionsToggle");
     const participantGrid = document.querySelector("#participantGrid");
     const emptyState = document.querySelector("#emptyState");
@@ -434,7 +436,7 @@
       if (data.type === "joined") {
         setStatus(`Connected · room ${data.roomId}`, true);
         leaveButton.disabled = false;
-        micButton.disabled = false;
+        micButton.disabled = !localStream.getAudioTracks().length;
         cameraButton.disabled = false;
         captionsToggle.disabled = !captionsSupported;
         joinButton.disabled = true;
@@ -501,10 +503,12 @@
       }
       closingCall = false;
       joinButton.disabled = true;
-      setStatus("Requesting camera and microphone…");
+      audioOnJoin.disabled = true;
+      micButton.disabled = true;
+      setStatus(audioOnJoin.checked ? "Requesting camera and microphone…" : "Requesting camera…");
       try {
         localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
+          audio: audioOnJoin.checked,
           video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 800 } }
         });
         createLocalTile();
@@ -623,6 +627,7 @@
       captionsToggle.checked = false;
       captionsToggle.disabled = !captionsSupported;
       joinButton.disabled = false;
+      audioOnJoin.disabled = false;
       leaveButton.disabled = true;
       micButton.disabled = true;
       cameraButton.disabled = true;

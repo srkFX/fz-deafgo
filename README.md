@@ -1,6 +1,8 @@
 # FZ-Deafgo
 
-FZ-Deafgo is a mobile-friendly video meeting demo with a browser-based handshape helper, English voice captions, and text-to-speech. Calls use peer-to-peer WebRTC; the Node.js signaling service exchanges room membership, connection setup, and optional caption text, but does not relay video or audio.
+FZ-Deafgo is a mobile-friendly, sign-first video chat demo: join by webcam without a microphone, or opt in to audio. It also includes a browser-based handshape helper, optional English voice captions, and text-to-speech. Calls use peer-to-peer WebRTC; the Node.js signaling service exchanges room membership, connection setup, and optional caption text, but does not relay video or audio.
+
+This is a peer-to-peer conversation tool, not an interpreter service or official video relay service. If you need a qualified ISL interpreter, contact a dedicated provider such as SignAble.
 
 ## Run locally
 
@@ -11,7 +13,7 @@ npm install
 npm start
 ```
 
-Open <http://localhost:8080>, create a room, and share its invite link. Camera and microphone permissions are requested when you join. Rooms support up to four people.
+Open <http://localhost:8080>, create a room, and share its invite link. Camera permission is required; microphone permission is optional and only requested when you select **Join with microphone**. Rooms support up to four people.
 
 ## Hosting
 
@@ -27,8 +29,8 @@ The demo uses a public STUN server for WebRTC. Some networks require a TURN rela
 
 ## Features and limitations
 
-- Works in current Android and iOS browsers that support camera/microphone access and WebRTC; use HTTPS except for local development.
-- English captions rely on the browser's speech-recognition API and may be unavailable in some browsers. The browser's speech provider may process microphone audio.
+- Works in current Android and iOS browsers that support camera access and WebRTC; use HTTPS except for local development.
+- English captions rely on the browser's speech-recognition API and may be unavailable in some browsers. Turning on captions may request microphone access separately, and the browser's speech provider may process microphone audio.
 - The hand helper uses MediaPipe in the browser and only guesses a few static shapes. It is not a complete ISL translator and does not recognize signing sentences, motion, or facial expressions.
 - Signaling rooms are temporary and do not require accounts. Do not use this demo for confidential meetings.
 
