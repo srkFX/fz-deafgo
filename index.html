@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <title>Fz-Deafgo | Camera Sign Helper</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #10111b;
+      color: #f4f3ff;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, #29224b 0, transparent 42rem),
+        #10111b;
+    }
+
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px;
+      background: linear-gradient(145deg, #a78bfa, #6d4ce8); font-size: 23px; font-weight: 800;
+      box-shadow: 0 8px 28px #825df744;
+    }
+    h1 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+    .subtitle, .muted { color: #a6a5b9; }
+    .subtitle { margin: 3px 0 0; font-size: 13px; }
+    .privacy { color: #b8b3cc; font-size: 12px; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr); gap: 18px; }
+    .card { border: 1px solid #ffffff12; border-radius: 20px; background: #191a27ed; box-shadow: 0 18px 55px #0002; }
+    .camera-card { overflow: hidden; }
+    .camera-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; }
+    .camera-head h2, .panel h2 { margin: 0; font-size: 15px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: #aaa9bb; font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #74738a; }
+    .status.live .dot { background: #5be0a1; box-shadow: 0 0 12px #5be0a177; }
+    .video-wrap { position: relative; display: grid; min-height: 300px; aspect-ratio: 16 / 10; place-items: center; overflow: hidden; background: #0d0e17; }
+    video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    canvas { pointer-events: none; }
+    .placeholder { z-index: 1; max-width: 300px; padding: 24px; text-align: center; color: #aaa9bb; }
+    .placeholder .camera-icon { display: block; margin-bottom: 10px; font-size: 36px; }
+    .placeholder p { margin: 0; font-size: 13px; line-height: 1.6; }
+    .camera-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 20px 20px; }
+    .button { border: 0; border-radius: 11px; padding: 11px 15px; font-weight: 650; font-size: 13px; color: white; }
+    .primary { background: #805ce8; }
+    .primary:hover { background: #906ff0; }
+    .secondary { background: #2a2b3a; }
+    .secondary:hover { background: #36374a; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+
+    .side { display: grid; align-content: start; gap: 18px; }
+    .panel { padding: 19px; }
+    .letter { display: grid; min-height: 112px; place-items: center; margin: 14px 0; border: 1px solid #ffffff12; border-radius: 15px; background: #13141f; }
+    .letter strong { color: #c0aaff; font-size: 60px; line-height: 1; }
+    .letter small { color: #a6a5b9; font-size: 11px; }
+    .panel p { margin: 10px 0 0; color: #aaa9bb; font-size: 12px; line-height: 1.55; }
+    .text-box { width: 100%; min-height: 86px; resize: vertical; border: 1px solid #ffffff17; border-radius: 12px; padding: 12px; background: #12131e; color: #f4f3ff; outline: none; }
+    .text-box:focus { border-color: #8a6bea; }
+    .text-actions { display: flex; gap: 9px; margin-top: 10px; }
+    .text-actions .button { flex: 1; }
+    .notice { margin-top: 18px; padding: 13px 15px; border: 1px solid #d7b96735; border-radius: 13px; background: #d7b9670c; color: #d4c9a5; font-size: 12px; line-height: 1.55; }
+    footer { margin-top: 22px; color: #818094; text-align: center; font-size: 11px; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 22px, 540px); padding-top: 18px; }
+      header { align-items: flex-start; }
+      .privacy { max-width: 100px; text-align: right; line-height: 1.5; }
+      .layout { grid-template-columns: 1fr; }
+      .video-wrap { min-height: 250px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div>
+          <h1>Fz-Deafgo</h1>
+          <p class="subtitle">Camera sign helper</p>
+        </div>
+      </div>
+      <div class="privacy">Camera stays in your browser</div>
+    </header>
+
+    <div class="layout">
+      <section class="card camera-card" aria-label="Camera">
+        <div class="camera-head">
+          <h2>Live camera</h2>
+          <div id="status" class="status" aria-live="polite"><span class="dot"></span><span id="statusText">Camera is off</span></div>
+        </div>
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline hidden></video>
+          <canvas id="overlay" hidden></canvas>
+          <div id="placeholder" class="placeholder">
+            <span class="camera-icon" aria-hidden="true">◎</span>
+            <p>Allow camera access to try the experimental fingerspelling helper.</p>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button id="startButton" class="button primary" type="button">Start camera</button>
+          <button id="stopButton" class="button secondary" type="button" disabled>Stop camera</button>
+          <button id="addButton" class="button secondary" type="button" disabled>Add letter</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card panel">
+          <h2>Detected handshape</h2>
+          <div class="letter" aria-live="polite">
+            <div><strong id="letter">—</strong><br><small id="confidence">Show one hand to the camera</small></div>
+          </div>
+          <p>Experimental static handshape guesses: A, B, I, L, V, and Y. Hold a clear pose, then choose <b>Add letter</b> to build text.</p>
+        </section>
+        <section class="card panel">
+          <h2>Text to speak</h2>
+          <p>Type or add letters here, then play the text aloud.</p>
+          <textarea id="message" class="text-box" aria-label="Text to speak" placeholder="Your text will appear here..."></textarea>
+          <div class="text-actions">
+            <button id="speakButton" class="button primary" type="button">Speak</button>
+            <button id="clearButton" class="button secondary" type="button">Clear</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="notice"><b>Important:</b> This is a demo, not a complete sign-language translator. It only guesses a few still handshapes; it cannot understand sentences, motion signs, facial expressions, or reliably distinguish every signer.</div>
+    <footer>Camera processing runs locally in this page. Hand-tracking files load from Google’s MediaPipe CDN.</footer>
+  </main>
+
+  <script type="module">
+    const video = document.querySelector("#video");
+    const canvas = document.querySelector("#overlay");
+    const context = canvas.getContext("2d");
+    const status = document.querySelector("#status");
+    const statusText = document.querySelector("#statusText");
+    const placeholder = document.querySelector("#placeholder");
+    const letterOutput = document.querySelector("#letter");
+    const confidence = document.querySelector("#confidence");
+    const message = document.querySelector("#message");
+    const startButton = document.querySelector("#startButton");
+    const stopButton = document.querySelector("#stopButton");
+    const addButton = document.querySelector("#addButton");
+
+    let handLandmarker;
+    let cameraStream;
+    let animationId;
+    let lastVideoTime = -1;
+    let currentLetter = "";
+    let lastGuess = "";
+    let stableSince = 0;
+
+    const fingerChains = [
+      [5, 6, 8],   // index: MCP, PIP, tip
+      [9, 10, 12], // middle
+      [13, 14, 16],// ring
+      [17, 18, 20] // pinky
+    ];
+
+    async function loadHandTracker() {
+      if (handLandmarker) return handLandmarker;
+      statusText.textContent = "Loading hand tracker…";
+      const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
+      const files = await vision.FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      );
+      handLandmarker = await vision.HandLandmarker.createFromOptions(files, {
+        baseOptions: {
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+          delegate: "GPU"
+        },
+        runningMode: "VIDEO",
+        numHands: 1
+      });
+      return handLandmarker;
+    }
+
+    function classifyHand(points) {
+      const extended = fingerChains.map(([mcp, pip, tip]) => points[tip].y < points[pip].y && points[tip].y < points[mcp].y);
+      const wrist = points[0];
+      const thumbExtended = Math.hypot(points[4].x - wrist.x, points[4].y - wrist.y) >
+        Math.hypot(points[3].x - wrist.x, points[3].y - wrist.y) * 1.12;
+      const shape = extended.map(Boolean).join("");
+      const choices = {
+        "0000": "A",
+        "1111": thumbExtended ? "" : "B",
+        "0001": thumbExtended ? "Y" : "I",
+        "1000": thumbExtended ? "L" : "",
+        "1100": "V"
+      };
+      return choices[shape] || "";
+    }
+
+    function drawHand(points) {
+      const width = canvas.width;
+      const height = canvas.height;
+      context.clearRect(0, 0, width, height);
+      context.strokeStyle = "#b69cff";
+      context.fillStyle = "#ffffff";
+      context.lineWidth = Math.max(2, width / 240);
+      const connections = [
+        [0,1],[1,2],[2,3],[3,4], [0,5],[5,6],[6,7],[7,8],
+        [5,9],[9,10],[10,11],[11,12], [9,13],[13,14],[14,15],[15,16],
+        [13,17],[17,18],[18,19],[19,20], [0,17]
+      ];
+      for (const [from, to] of connections) {
+        context.beginPath();
+        context.moveTo(points[from].x * width, points[from].y * height);
+        context.lineTo(points[to].x * width, points[to].y * height);
+        context.stroke();
+      }
+      for (const point of points) {
+        context.beginPath();
+        context.arc(point.x * width, point.y * height, Math.max(2.5, width / 170), 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+
+    function processFrame() {
+      if (!handLandmarker || video.readyState < 2) {
+        animationId = requestAnimationFrame(processFrame);
+        return;
+      }
+      if (video.currentTime !== lastVideoTime) {
+        lastVideoTime = video.currentTime;
+        const result = handLandmarker.detectForVideo(video, performance.now());
+        const points = result.landmarks?.[0];
+        if (points) {
+          drawHand(points);
+          const guess = classifyHand(points);
+          currentLetter = guess;
+          letterOutput.textContent = guess || "—";
+          confidence.textContent = guess ? "Hold steady, then add the letter" : "Handshape not in this demo";
+          addButton.disabled = !guess;
+          if (guess && guess === lastGuess) {
+            if (performance.now() - stableSince > 500) statusText.textContent = `Hand found · ${guess}`;
+          } else {
+            lastGuess = guess;
+            stableSince = performance.now();
+          }
+        } else {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          currentLetter = "";
+          lastGuess = "";
+          letterOutput.textContent = "—";
+          confidence.textContent = "Show one hand to the camera";
+          statusText.textContent = "Camera is on · no hand found";
+          addButton.disabled = true;
+        }
+      }
+      animationId = requestAnimationFrame(processFrame);
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error("Camera access requires a secure page (HTTPS or localhost) and a supported browser.");
+      }
+      startButton.disabled = true;
+      try {
+        await loadHandTracker();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 800 } }
+        });
+        video.srcObject = cameraStream;
+        video.hidden = false;
+        canvas.hidden = false;
+        placeholder.hidden = true;
+        await video.play();
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        status.classList.add("live");
+        statusText.textContent = "Camera is on · show one hand";
+        stopButton.disabled = false;
+        animationId = requestAnimationFrame(processFrame);
+      } catch (error) {
+        startButton.disabled = false;
+        statusText.textContent = error.name === "NotAllowedError"
+          ? "Camera permission was denied"
+          : `Could not start: ${error.message}`;
+        console.error("Fz-Deafgo camera startup failed:", error);
+      }
+    }
+
+    function stopCamera() {
+      if (animationId) cancelAnimationFrame(animationId);
+      cameraStream?.getTracks().forEach(track => track.stop());
+      cameraStream = undefined;
+      video.srcObject = null;
+      video.hidden = true;
+      canvas.hidden = true;
+      placeholder.hidden = false;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      status.classList.remove("live");
+      statusText.textContent = "Camera is off";
+      letterOutput.textContent = "—";
+      confidence.textContent = "Show one hand to the camera";
+      currentLetter = "";
+      lastGuess = "";
+      startButton.disabled = false;
+      stopButton.disabled = true;
+      addButton.disabled = true;
+    }
+
+    startButton.addEventListener("click", startCamera);
+    stopButton.addEventListener("click", stopCamera);
+    addButton.addEventListener("click", () => {
+      if (currentLetter) message.value += currentLetter;
+    });
+    document.querySelector("#clearButton").addEventListener("click", () => {
+      message.value = "";
+      message.focus();
+    });
+    document.querySelector("#speakButton").addEventListener("click", () => {
+      const text = message.value.trim();
+      if (!text) {
+        message.focus();
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        statusText.textContent = "Speech output is not supported in this browser";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    });
+    window.addEventListener("pagehide", stopCamera);
+  </script>
+</body>
+</html>
