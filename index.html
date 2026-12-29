@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100b2e">
-  <title>Fz-Deafgo | Camera Sign Helper</title>
+  <link rel="icon" href="data:,">
+  <title>FZ-Deafgo | Sign & Video Meet</title>
   <style>
     :root {
       color-scheme: dark;
@@ -13,9 +14,7 @@
       color: #f4f3ff;
       font-synthesis: none;
     }
-
     * { box-sizing: border-box; }
-
     body {
       min-height: 100vh;
       margin: 0;
@@ -25,47 +24,56 @@
         radial-gradient(ellipse at 54% 100%, #8047ff66 0, transparent 38rem),
         #100b2e;
     }
-
-    button, textarea { font: inherit; }
+    button, textarea, input { font: inherit; }
     button { cursor: pointer; }
-
-    .shell { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .shell { width: min(1160px, calc(100% - 32px)); margin: 0 auto; padding: 26px 0 44px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark {
-      display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px;
-      background: linear-gradient(145deg, #ff55c8, #9b5cff 58%, #31d9ff); font-size: 23px; font-weight: 800;
+      display: grid; width: 46px; height: 46px; place-items: center; border-radius: 15px;
+      background: linear-gradient(145deg, #ff55c8, #9b5cff 58%, #31d9ff); font-size: 23px; font-weight: 850;
       box-shadow: 0 8px 30px #b348ff66;
     }
     h1 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+    h2 { margin: 0; font-size: 15px; }
     .subtitle, .muted { color: #c0b8df; }
     .subtitle { margin: 3px 0 0; font-size: 13px; }
     .privacy { border: 1px solid #ffffff22; border-radius: 999px; padding: 8px 12px; color: #e1d9fa; background: #21183e99; font-size: 12px; }
-
-    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr); gap: 18px; }
-    .card { border: 1px solid #ffffff20; border-radius: 20px; background: linear-gradient(145deg, #211a3def, #14142beF); box-shadow: 0 18px 55px #07051666, 0 0 36px #a738ff13; backdrop-filter: blur(16px); }
-    .camera-card { overflow: hidden; }
-    .camera-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; }
-    .camera-head h2, .panel h2 { margin: 0; font-size: 15px; }
+    .card { border: 1px solid #ffffff20; border-radius: 20px; background: linear-gradient(145deg, #211a3def, #14142bef); box-shadow: 0 18px 55px #07051666, 0 0 36px #a738ff13; backdrop-filter: blur(16px); }
+    .room-card { padding: 19px; margin-bottom: 18px; }
+    .room-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
     .status { display: inline-flex; align-items: center; gap: 8px; color: #c2bdd7; font-size: 12px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #8981a5; }
+    .dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #8981a5; }
     .status.live .dot { background: #41f4c1; box-shadow: 0 0 14px #41f4c1aa; }
-    .video-wrap { position: relative; display: grid; min-height: 300px; aspect-ratio: 16 / 10; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, #27144d, #0b0b20 72%); }
-    video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-    canvas { pointer-events: none; }
-    .placeholder { z-index: 1; max-width: 300px; padding: 24px; text-align: center; color: #c5bddf; }
-    .placeholder .camera-icon { display: block; margin-bottom: 10px; font-size: 36px; }
-    .placeholder p { margin: 0; font-size: 13px; line-height: 1.6; }
-    .camera-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 20px 20px; }
+    .room-fields { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 10px; }
+    .field { width: 100%; min-width: 0; border: 1px solid #ffffff22; border-radius: 11px; padding: 11px 12px; background: #100f25; color: #f4f3ff; outline: none; }
+    .field:focus, .text-box:focus { border-color: #d35cff; box-shadow: 0 0 0 3px #d35cff25; }
     .button { border: 0; border-radius: 11px; padding: 11px 15px; font-weight: 650; font-size: 13px; color: white; }
     .primary { background: linear-gradient(110deg, #fa45bd, #9556ff 58%, #28cfff); box-shadow: 0 7px 22px #a64aff55; }
     .primary:hover { filter: brightness(1.12) saturate(1.1); }
     .secondary { background: linear-gradient(120deg, #34244f, #272348); border: 1px solid #ffffff20; }
     .secondary:hover { background: linear-gradient(120deg, #4a2c69, #35306a); }
-    .talk-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0 4px; color: #f1d8ff; font-size: 12px; }
-    .talk-toggle input { width: 17px; height: 17px; margin: 0; accent-color: #db55ff; }
+    .danger { background: linear-gradient(120deg, #8a2e5a, #59274a); border: 1px solid #ff8cbd44; }
     button:disabled { cursor: not-allowed; opacity: .45; }
-
+    .call-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .toggle { display: inline-flex; align-items: center; gap: 8px; padding: 4px; color: #f1d8ff; font-size: 12px; }
+    .toggle input { width: 17px; height: 17px; margin: 0; accent-color: #db55ff; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr); gap: 18px; align-items: start; }
+    .meeting-card { overflow: hidden; }
+    .meeting-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; }
+    .participant-count { color: #c2bdd7; font-size: 12px; }
+    .participant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 16px 16px; }
+    .participant {
+      position: relative; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #ffffff20;
+      border-radius: 15px; background: radial-gradient(ellipse at center, #27144d, #0b0b20 72%);
+    }
+    .participant video, .participant canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .participant .local-video, .participant canvas { transform: scaleX(-1); }
+    .participant canvas { pointer-events: none; }
+    .participant-name { position: absolute; z-index: 2; left: 10px; bottom: 9px; max-width: calc(100% - 20px); overflow: hidden; border-radius: 7px; padding: 5px 8px; background: #100b2ecc; color: #fff; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .caption { position: absolute; z-index: 2; right: 8px; bottom: 37px; left: 8px; max-height: 34%; overflow: hidden; border-radius: 8px; padding: 7px 9px; background: #080816d9; color: #fff; font-size: 13px; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+    .empty-state { grid-column: 1 / -1; display: grid; min-height: 240px; place-items: center; padding: 22px; color: #c5bddf; text-align: center; font-size: 13px; line-height: 1.6; }
+    .camera-off { display: grid; position: absolute; inset: 0; place-items: center; color: #c5bddf; font-size: 12px; }
     .side { display: grid; align-content: start; gap: 18px; }
     .panel { padding: 19px; }
     .letter { display: grid; min-height: 112px; place-items: center; margin: 14px 0; border: 1px solid #e764ff44; border-radius: 15px; background: radial-gradient(ellipse at 50% 0%, #6735a844, #141329 75%); }
@@ -73,21 +81,26 @@
     .letter small { color: #c0b8df; font-size: 11px; }
     .panel p { margin: 10px 0 0; color: #c1bbd6; font-size: 12px; line-height: 1.55; }
     .text-box { width: 100%; min-height: 86px; resize: vertical; border: 1px solid #ffffff22; border-radius: 12px; padding: 12px; background: #100f25; color: #f4f3ff; outline: none; }
-    .text-box:focus { border-color: #d35cff; box-shadow: 0 0 0 3px #d35cff25; }
     .text-actions { display: flex; gap: 9px; margin-top: 10px; }
     .text-actions .button { flex: 1; }
     .notice { margin-top: 18px; padding: 13px 15px; border: 1px solid #ffcc5c55; border-radius: 13px; background: linear-gradient(100deg, #ff9e3520, #ffdd6b0c); color: #ffe1a3; font-size: 12px; line-height: 1.55; }
-    footer { margin-top: 22px; color: #aaa2c7; text-align: center; font-size: 11px; }
+    footer { margin-top: 22px; color: #aaa2c7; text-align: center; font-size: 11px; line-height: 1.6; }
     .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .contact-link { border: 1px solid #ffffff22; border-radius: 11px; padding: 9px 12px; color: #f1d8ff; background: linear-gradient(120deg, #3a205a, #202247); text-decoration: none; font-size: 12px; }
     .contact-link:hover { border-color: #f069ff; background: linear-gradient(120deg, #58276e, #263b71); }
-
-    @media (max-width: 760px) {
-      .shell { width: min(100% - 22px, 540px); padding-top: 18px; }
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 22px, 600px); padding-top: 18px; }
       header { align-items: flex-start; }
-      .privacy { max-width: 126px; padding: 7px 10px; text-align: center; line-height: 1.5; }
+      .privacy { max-width: 140px; padding: 7px 10px; text-align: center; line-height: 1.5; }
+      .room-fields { grid-template-columns: 1fr 1fr; }
+      .room-fields .button { width: 100%; }
       .layout { grid-template-columns: 1fr; }
-      .video-wrap { min-height: 250px; }
+      .participant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .participant-grid { grid-template-columns: 1fr; }
+      .room-card { padding: 15px; }
+      .meeting-head { padding: 16px; }
     }
   </style>
 </head>
@@ -95,50 +108,68 @@
   <main class="shell">
     <header>
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">F</div>
+        <div class="brand-mark" aria-hidden="true">FZ</div>
         <div>
-          <h1>Fz-Deafgo</h1>
-          <p class="subtitle">Camera sign helper</p>
+          <h1>FZ-Deafgo</h1>
+          <p class="subtitle">Sign, speak & meet · India</p>
         </div>
       </div>
-      <div class="privacy">Camera stays in your browser</div>
+      <div class="privacy">Peer-to-peer video · camera stays with you</div>
     </header>
 
+    <section class="card room-card" aria-label="Meeting controls">
+      <div class="room-head">
+        <h2>Start a free video meet</h2>
+        <div id="status" class="status" aria-live="polite"><span class="dot"></span><span id="statusText">Not connected</span></div>
+      </div>
+      <div class="room-fields">
+        <input id="displayName" class="field" maxlength="32" autocomplete="name" placeholder="Your name" aria-label="Your name">
+        <input id="roomId" class="field" maxlength="40" autocomplete="off" placeholder="Meeting code" aria-label="Meeting code">
+        <button id="newRoomButton" class="button secondary" type="button">New room</button>
+        <button id="copyInviteButton" class="button secondary" type="button">Copy invite link</button>
+      </div>
+      <div class="call-actions">
+        <button id="joinButton" class="button primary" type="button">Join meeting</button>
+        <button id="leaveButton" class="button danger" type="button" disabled>Leave meeting</button>
+        <button id="micButton" class="button secondary" type="button" disabled>Mute mic</button>
+        <button id="cameraButton" class="button secondary" type="button" disabled>Turn camera off</button>
+        <label class="toggle"><input id="captionsToggle" type="checkbox" disabled><span>English voice captions</span></label>
+      </div>
+    </section>
+
     <div class="layout">
-      <section class="card camera-card" aria-label="Camera">
-        <div class="camera-head">
-          <h2>Live camera</h2>
-          <div id="status" class="status" aria-live="polite"><span class="dot"></span><span id="statusText">Camera is off</span></div>
+      <section class="card meeting-card" aria-label="Video meeting">
+        <div class="meeting-head">
+          <h2>Meeting room</h2>
+          <span id="participantCount" class="participant-count">0 participants</span>
         </div>
-        <div class="video-wrap">
-          <video id="video" autoplay muted playsinline hidden></video>
-          <canvas id="overlay" hidden></canvas>
-          <div id="placeholder" class="placeholder">
-            <span class="camera-icon" aria-hidden="true">◎</span>
-            <p>Allow camera access to try the experimental fingerspelling helper.</p>
-          </div>
-        </div>
-        <div class="camera-actions">
-          <button id="startButton" class="button primary" type="button">Start camera</button>
-          <button id="stopButton" class="button secondary" type="button" disabled>Stop camera</button>
-          <button id="addButton" class="button secondary" type="button" disabled>Add letter</button>
-          <label class="talk-toggle"><input id="autoTalk" type="checkbox"><span>Speak recognized letters live</span></label>
+        <div id="participantGrid" class="participant-grid">
+          <div id="emptyState" class="empty-state">Create a room and invite someone, or enter their meeting code to join.<br>Calls support up to four people.</div>
+          <article id="localTile" class="participant" hidden>
+            <video id="localVideo" class="local-video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <span id="cameraOff" class="camera-off" hidden>Camera off</span>
+            <span class="participant-name">You</span>
+            <div id="localCaption" class="caption" hidden></div>
+          </article>
         </div>
       </section>
 
       <aside class="side">
         <section class="card panel">
-          <h2>Detected handshape</h2>
+          <h2>Experimental handshape helper</h2>
           <div class="letter" aria-live="polite">
-            <div><strong id="letter">—</strong><br><small id="confidence">Show one hand to the camera</small></div>
+            <div><strong id="letter">—</strong><br><small id="confidence">Join and show one hand to the camera</small></div>
           </div>
-          <p>Experimental static handshape guesses: A, B, I, L, V, and Y. Turn on <b>Speak recognized letters live</b> to append and speak each steady pose.</p>
+          <p>When your camera is on, this demo guesses a few still handshapes (A, B, I, L, V, Y). It is not an Indian Sign Language (ISL) translator.</p>
+          <label class="toggle"><input id="autoTalk" type="checkbox"><span>Speak detected letters aloud</span></label>
         </section>
         <section class="card panel">
           <h2>Text to speak</h2>
-          <p>Type or add letters here, then play the text aloud.</p>
+          <p>Type a message or add detected letters, then play it aloud.</p>
           <textarea id="message" class="text-box" aria-label="Text to speak" placeholder="Your text will appear here..."></textarea>
           <div class="text-actions">
+            <button id="addButton" class="button secondary" type="button">Add letter</button>
             <button id="speakButton" class="button primary" type="button">Speak</button>
             <button id="clearButton" class="button secondary" type="button">Clear</button>
           </div>
@@ -146,48 +177,81 @@
       </aside>
     </div>
 
-    <div class="notice"><b>Important:</b> This is a demo, not a complete sign-language translator. It only guesses a few still handshapes; it cannot understand sentences, motion signs, facial expressions, or reliably distinguish every signer.</div>
+    <div class="notice"><b>About this demo:</b> Video calls use WebRTC and are peer-to-peer; your video is not relayed by this app's signaling server. English captions use your browser's speech-recognition service when enabled and may be unavailable in some browsers. The hand helper only guesses a few static shapes; it does not translate ISL, motion signs, or facial expressions.</div>
     <nav class="contact-links" aria-label="Contact">
       <a class="contact-link" href="https://instagram.com/mr_faizux1" target="_blank" rel="noopener noreferrer">Instagram · @mr_faizux1</a>
       <a class="contact-link" href="https://wa.me/919235208493" target="_blank" rel="noopener noreferrer">WhatsApp · +919235208493</a>
     </nav>
-    <footer>Camera processing runs locally in this page. Hand-tracking files load from Google’s MediaPipe CDN.</footer>
+    <footer>For camera and microphone, use HTTPS or localhost and allow browser permissions. The host must run the signaling server; see README for setup and deployment notes.</footer>
   </main>
 
   <script type="module">
-    const video = document.querySelector("#video");
+    const video = document.querySelector("#localVideo");
     const canvas = document.querySelector("#overlay");
     const context = canvas.getContext("2d");
     const status = document.querySelector("#status");
     const statusText = document.querySelector("#statusText");
-    const placeholder = document.querySelector("#placeholder");
     const letterOutput = document.querySelector("#letter");
     const confidence = document.querySelector("#confidence");
     const message = document.querySelector("#message");
-    const startButton = document.querySelector("#startButton");
-    const stopButton = document.querySelector("#stopButton");
-    const addButton = document.querySelector("#addButton");
+    const roomInput = document.querySelector("#roomId");
+    const nameInput = document.querySelector("#displayName");
+    const joinButton = document.querySelector("#joinButton");
+    const leaveButton = document.querySelector("#leaveButton");
+    const micButton = document.querySelector("#micButton");
+    const cameraButton = document.querySelector("#cameraButton");
+    const captionsToggle = document.querySelector("#captionsToggle");
+    const participantGrid = document.querySelector("#participantGrid");
+    const emptyState = document.querySelector("#emptyState");
+    const participantCount = document.querySelector("#participantCount");
+    const maxPeers = 3;
 
     let handLandmarker;
-    let cameraStream;
+    let localStream;
+    let socket;
     let animationId;
     let lastVideoTime = -1;
     let currentLetter = "";
     let lastGuess = "";
     let stableSince = 0;
     let spokenForGesture = false;
-    const autoTalk = document.querySelector("#autoTalk");
+    let recognition;
+    let closingCall = false;
+    const peers = new Map();
+    const captionsSupported = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    captionsToggle.disabled = !captionsSupported;
+    if (!captionsSupported) captionsToggle.parentElement.title = "English speech recognition is not supported in this browser";
 
     const fingerChains = [
-      [5, 6, 8],   // index: MCP, PIP, tip
-      [9, 10, 12], // middle
-      [13, 14, 16],// ring
-      [17, 18, 20] // pinky
+      [5, 6, 8], [9, 10, 12], [13, 14, 16], [17, 18, 20]
     ];
+
+    function setStatus(text, isLive = false) {
+      statusText.textContent = text;
+      status.classList.toggle("live", isLive);
+    }
+
+    function makeRoomId() {
+      return crypto.randomUUID().replaceAll("-", "").slice(0, 10).toUpperCase();
+    }
+
+    function updateInviteUrl(roomId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", roomId);
+      return url.toString();
+    }
+
+    function signalingUrl() {
+      const configured = new URLSearchParams(window.location.search).get("signal");
+      const url = new URL(configured || "/ws", window.location.href);
+      if (url.protocol === "https:") url.protocol = "wss:";
+      if (url.protocol === "http:") url.protocol = "ws:";
+      if (url.protocol !== "ws:" && url.protocol !== "wss:") throw new Error("The signaling URL must use ws:// or wss://.");
+      return url.toString();
+    }
 
     async function loadHandTracker() {
       if (handLandmarker) return handLandmarker;
-      statusText.textContent = "Loading hand tracker…";
       const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
       const files = await vision.FilesetResolver.forVisionTasks(
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
@@ -204,7 +268,9 @@
     }
 
     function classifyHand(points) {
-      const extended = fingerChains.map(([mcp, pip, tip]) => points[tip].y < points[pip].y && points[tip].y < points[mcp].y);
+      const extended = fingerChains.map(([mcp, pip, tip]) =>
+        points[tip].y < points[pip].y && points[tip].y < points[mcp].y
+      );
       const wrist = points[0];
       const thumbExtended = Math.hypot(points[4].x - wrist.x, points[4].y - wrist.y) >
         Math.hypot(points[3].x - wrist.x, points[3].y - wrist.y) * 1.12;
@@ -245,7 +311,11 @@
     }
 
     function processFrame() {
-      if (!handLandmarker || video.readyState < 2) {
+      if (video.readyState < 2 || !localStream?.getVideoTracks()[0]?.enabled) {
+        animationId = requestAnimationFrame(processFrame);
+        return;
+      }
+      if (!handLandmarker) {
         animationId = requestAnimationFrame(processFrame);
         return;
       }
@@ -259,15 +329,12 @@
           currentLetter = guess;
           letterOutput.textContent = guess || "—";
           confidence.textContent = guess ? "Hold steady, then add the letter" : "Handshape not in this demo";
-          addButton.disabled = !guess || autoTalk.checked;
           if (guess && guess === lastGuess) {
             if (performance.now() - stableSince > 700) {
-              statusText.textContent = `Hand found · ${guess}`;
-              if (autoTalk.checked && !spokenForGesture) {
+              if (document.querySelector("#autoTalk").checked && !spokenForGesture) {
                 message.value += guess;
                 speakText(guess);
                 spokenForGesture = true;
-                statusText.textContent = `Speaking letter ${guess}`;
               }
             }
           } else {
@@ -282,84 +349,310 @@
           spokenForGesture = false;
           letterOutput.textContent = "—";
           confidence.textContent = "Show one hand to the camera";
-          statusText.textContent = "Camera is on · no hand found";
-          addButton.disabled = true;
         }
       }
       animationId = requestAnimationFrame(processFrame);
     }
 
-    async function startCamera() {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        throw new Error("Camera access requires a secure page (HTTPS or localhost) and a supported browser.");
+    function createLocalTile() {
+      document.querySelector("#localTile").hidden = false;
+      emptyState.hidden = true;
+    }
+
+    function createRemoteTile(peerId, name) {
+      let peer = peers.get(peerId);
+      if (!peer) return;
+      if (!peer.tile) {
+        peer.tile = document.createElement("article");
+        peer.tile.className = "participant remote-participant";
+        const remoteVideo = document.createElement("video");
+        remoteVideo.autoplay = true;
+        remoteVideo.playsInline = true;
+        remoteVideo.setAttribute("aria-label", `${name}'s video`);
+        const label = document.createElement("span");
+        label.className = "participant-name";
+        const caption = document.createElement("div");
+        caption.className = "caption";
+        caption.hidden = true;
+        peer.tile.append(remoteVideo, label, caption);
+        peer.video = remoteVideo;
+        peer.label = label;
+        peer.caption = caption;
+        participantGrid.append(peer.tile);
       }
-      startButton.disabled = true;
+      peer.name = name;
+      peer.label.textContent = name;
+      participantCount.textContent = `${peers.size + 1} participant${peers.size ? "s" : ""}`;
+      emptyState.hidden = true;
+    }
+
+    function updateCaption(target, text) {
+      const element = target === "local" ? document.querySelector("#localCaption") : peers.get(target)?.caption;
+      if (!element) return;
+      element.textContent = text;
+      element.hidden = !text;
+      clearTimeout(element.captionTimer);
+      if (text) element.captionTimer = setTimeout(() => { element.hidden = true; }, 7000);
+    }
+
+    function sendToServer(payload) {
+      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(payload));
+    }
+
+    function createPeerConnection(peerId, peerName) {
+      if (peers.has(peerId)) return peers.get(peerId).connection;
+      const peer = { name: peerName, connection: null, tile: null, pendingCandidates: [] };
+      peers.set(peerId, peer);
+      createRemoteTile(peerId, peerName);
+      const connection = new RTCPeerConnection({
+        iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+      });
+      peer.connection = connection;
+      localStream.getTracks().forEach(track => connection.addTrack(track, localStream));
+      connection.onicecandidate = event => {
+        if (event.candidate) sendToServer({ type: "ice-candidate", to: peerId, candidate: event.candidate });
+      };
+      connection.ontrack = event => {
+        if (peer.video && event.streams[0]) peer.video.srcObject = event.streams[0];
+      };
+      connection.onconnectionstatechange = () => {
+        if (connection.connectionState === "failed") {
+          setStatus("Call connection failed. A TURN relay may be needed on this network.");
+        }
+      };
+      return connection;
+    }
+
+    async function startOffer(peerId, peerName) {
+      const connection = createPeerConnection(peerId, peerName);
+      const offer = await connection.createOffer();
+      await connection.setLocalDescription(offer);
+      sendToServer({ type: "offer", to: peerId, sdp: connection.localDescription });
+    }
+
+    async function handleSignal(data) {
+      if (data.type === "joined") {
+        setStatus(`Connected · room ${data.roomId}`, true);
+        leaveButton.disabled = false;
+        micButton.disabled = false;
+        cameraButton.disabled = false;
+        captionsToggle.disabled = !captionsSupported;
+        joinButton.disabled = true;
+        createLocalTile();
+        if (animationId) cancelAnimationFrame(animationId);
+        animationId = requestAnimationFrame(processFrame);
+        for (const peer of data.peers || []) await startOffer(peer.id, peer.name);
+        return;
+      }
+      if (data.type === "peer-joined") {
+        createPeerConnection(data.peer.id, data.peer.name);
+        participantCount.textContent = `${peers.size + 1} participants`;
+        return;
+      }
+      if (data.type === "peer-left") {
+        removePeer(data.peerId);
+        setStatus("A participant left the meeting", true);
+        return;
+      }
+      if (data.type === "offer" || data.type === "answer" || data.type === "ice-candidate") {
+        const peerId = data.from;
+        const connection = createPeerConnection(peerId, data.name);
+        const peer = peers.get(peerId);
+        if (data.type === "offer") {
+          await connection.setRemoteDescription(data.sdp);
+          for (const candidate of peer.pendingCandidates.splice(0)) await connection.addIceCandidate(candidate);
+          const answer = await connection.createAnswer();
+          await connection.setLocalDescription(answer);
+          sendToServer({ type: "answer", to: peerId, sdp: connection.localDescription });
+        } else if (data.type === "answer") {
+          await connection.setRemoteDescription(data.sdp);
+          for (const candidate of peer.pendingCandidates.splice(0)) await connection.addIceCandidate(candidate);
+        } else if (data.candidate) {
+          if (connection.remoteDescription) await connection.addIceCandidate(data.candidate);
+          else peer.pendingCandidates.push(data.candidate);
+        }
+        return;
+      }
+      if (data.type === "caption") {
+        if (data.from) updateCaption(data.from, data.text);
+        return;
+      }
+      if (data.type === "error") setStatus(data.message || "Meeting server error");
+    }
+
+    function removePeer(peerId) {
+      const peer = peers.get(peerId);
+      if (!peer) return;
+      peer.connection.close();
+      peer.tile?.remove();
+      peers.delete(peerId);
+      participantCount.textContent = `${peers.size + (localStream ? 1 : 0)} participant${peers.size ? "s" : ""}`;
+      if (!peers.size) emptyState.hidden = false;
+    }
+
+    async function joinMeeting() {
+      if (socket || !roomInput.value.trim()) {
+        if (!roomInput.value.trim()) setStatus("Enter a meeting code or create a room");
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setStatus("Camera and microphone require HTTPS or localhost");
+        return;
+      }
+      closingCall = false;
+      joinButton.disabled = true;
+      setStatus("Requesting camera and microphone…");
       try {
-        await loadHandTracker();
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
           video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 800 } }
         });
-        video.srcObject = cameraStream;
-        video.hidden = false;
-        canvas.hidden = false;
-        placeholder.hidden = true;
-        await video.play();
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        status.classList.add("live");
-        statusText.textContent = "Camera is on · show one hand";
-        stopButton.disabled = false;
-        animationId = requestAnimationFrame(processFrame);
+        createLocalTile();
+        video.srcObject = localStream;
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 400;
+        video.play().catch(error => console.error("Could not start local preview:", error));
+        void loadHandTracker().catch(error => {
+          console.error("FZ-Deafgo hand helper failed to load:", error);
+          confidence.textContent = "Hand helper could not load";
+        });
+        const wsUrl = signalingUrl();
+        setStatus("Connecting to meeting server…");
+        socket = new WebSocket(wsUrl);
+        const activeSocket = socket;
+        activeSocket.onopen = () => {
+          activeSocket.send(JSON.stringify({
+            type: "join",
+            roomId: roomInput.value.trim(),
+            name: nameInput.value.trim() || "Guest"
+          }));
+        };
+        activeSocket.onmessage = event => {
+          try {
+            const data = JSON.parse(event.data);
+            void handleSignal(data).catch(error => {
+              console.error("FZ-Deafgo signaling message failed:", error);
+              setStatus("Could not establish a call connection");
+            });
+          } catch (error) {
+            console.error("Invalid message from meeting server:", error);
+          }
+        };
+        activeSocket.onerror = () => setStatus("Could not connect. Check the signaling server URL.");
+        activeSocket.onclose = () => {
+          if (!closingCall && socket === activeSocket) endMeeting(false);
+        };
       } catch (error) {
-        startButton.disabled = false;
-        statusText.textContent = error.name === "NotAllowedError"
-          ? "Camera permission was denied"
-          : `Could not start: ${error.message}`;
-        console.error("Fz-Deafgo camera startup failed:", error);
+        console.error("FZ-Deafgo meeting startup failed:", error);
+        endMeeting(false);
+        setStatus(error.name === "NotAllowedError"
+          ? "Camera or microphone permission was denied"
+          : `Could not start meeting: ${error.message}`);
       }
     }
 
-    function stopCamera() {
+    function stopCaptions() {
+      if (recognition) {
+        recognition.onend = null;
+        recognition.stop();
+        recognition = null;
+      }
+      updateCaption("local", "");
+    }
+
+    function startCaptions() {
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Recognition) {
+        captionsToggle.checked = false;
+        setStatus("English captions are not supported in this browser", Boolean(socket));
+        return;
+      }
+      stopCaptions();
+      recognition = new Recognition();
+      recognition.lang = "en-IN";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onresult = event => {
+        const result = event.results[event.results.length - 1];
+        const text = result?.[0]?.transcript?.trim();
+        if (!text) return;
+        updateCaption("local", text);
+        sendToServer({ type: "caption", text, final: result.isFinal });
+      };
+      recognition.onerror = event => {
+        if (event.error !== "no-speech" && event.error !== "aborted") {
+          setStatus(`Caption service: ${event.error}`, Boolean(socket));
+        }
+      };
+      recognition.onend = () => {
+        if (captionsToggle.checked && socket?.readyState === WebSocket.OPEN) {
+          try {
+            recognition.start();
+          } catch (error) {
+            console.error("Could not restart English captions:", error);
+            captionsToggle.checked = false;
+            setStatus("English captions stopped", true);
+          }
+        }
+      };
+      try {
+        recognition.start();
+      } catch (error) {
+        console.error("Could not start English captions:", error);
+        captionsToggle.checked = false;
+        setStatus("Could not start English captions", Boolean(socket));
+      }
+    }
+
+    function endMeeting(updateStatus = true) {
+      closingCall = true;
+      const activeSocket = socket;
+      socket = null;
+      if (activeSocket && activeSocket.readyState < WebSocket.CLOSING) activeSocket.close();
+      stopCaptions();
+      peers.forEach(peer => peer.connection.close());
+      peers.clear();
+      participantGrid.querySelectorAll(".remote-participant").forEach(tile => tile.remove());
+      document.querySelector("#localTile").hidden = true;
+      emptyState.hidden = false;
+      participantCount.textContent = "0 participants";
       if (animationId) cancelAnimationFrame(animationId);
-      cameraStream?.getTracks().forEach(track => track.stop());
-      cameraStream = undefined;
-      video.srcObject = null;
-      video.hidden = true;
-      canvas.hidden = true;
-      placeholder.hidden = false;
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      status.classList.remove("live");
-      statusText.textContent = "Camera is off";
-      letterOutput.textContent = "—";
-      confidence.textContent = "Show one hand to the camera";
+      animationId = undefined;
+      localStream?.getTracks().forEach(track => track.stop());
+      localStream = undefined;
+      captionsToggle.checked = false;
+      captionsToggle.disabled = !captionsSupported;
+      joinButton.disabled = false;
+      leaveButton.disabled = true;
+      micButton.disabled = true;
+      cameraButton.disabled = true;
+      micButton.textContent = "Mute mic";
+      cameraButton.textContent = "Turn camera off";
       currentLetter = "";
       lastGuess = "";
-      spokenForGesture = false;
-      startButton.disabled = false;
-      stopButton.disabled = true;
-      addButton.disabled = true;
+      letterOutput.textContent = "—";
+      confidence.textContent = "Join and show one hand to the camera";
+      if (updateStatus) setStatus("You left the meeting");
     }
 
-    startButton.addEventListener("click", startCamera);
-    stopButton.addEventListener("click", stopCamera);
-    addButton.addEventListener("click", () => {
-      if (currentLetter) message.value += currentLetter;
-    });
-    autoTalk.addEventListener("change", () => {
-      if (autoTalk.checked && !("speechSynthesis" in window)) {
-        autoTalk.checked = false;
-        statusText.textContent = "Live speech is not supported in this browser";
+    async function copyInvite() {
+      const roomId = roomInput.value.trim();
+      if (!roomId) {
+        setStatus("Create a room before copying its invite link");
+        return;
       }
-      addButton.disabled = autoTalk.checked || !currentLetter;
-    });
-    document.querySelector("#clearButton").addEventListener("click", () => {
-      message.value = "";
-      message.focus();
-    });
+      try {
+        await navigator.clipboard.writeText(updateInviteUrl(roomId));
+        setStatus("Invite link copied");
+      } catch (error) {
+        console.error("Could not copy invite link:", error);
+        setStatus("Copy is unavailable here; copy the page URL and add ?room=YOURCODE");
+      }
+    }
+
     function speakText(text) {
       if (!("speechSynthesis" in window)) {
-        statusText.textContent = "Speech output is not supported in this browser";
+        setStatus("Speech output is not supported in this browser", Boolean(socket));
         return false;
       }
       window.speechSynthesis.cancel();
@@ -367,15 +660,58 @@
       return true;
     }
 
+    document.querySelector("#newRoomButton").addEventListener("click", () => {
+      roomInput.value = makeRoomId();
+      history.replaceState(null, "", updateInviteUrl(roomInput.value));
+      setStatus("Room created · copy the invite link");
+    });
+    document.querySelector("#copyInviteButton").addEventListener("click", copyInvite);
+    joinButton.addEventListener("click", joinMeeting);
+    leaveButton.addEventListener("click", () => endMeeting());
+    micButton.addEventListener("click", () => {
+      const track = localStream?.getAudioTracks()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      micButton.textContent = track.enabled ? "Mute mic" : "Unmute mic";
+    });
+    cameraButton.addEventListener("click", () => {
+      const track = localStream?.getVideoTracks()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      cameraButton.textContent = track.enabled ? "Turn camera off" : "Turn camera on";
+      document.querySelector("#cameraOff").hidden = track.enabled;
+      if (!track.enabled) {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        letterOutput.textContent = "—";
+        confidence.textContent = "Camera is off";
+      }
+    });
+    captionsToggle.addEventListener("change", () => {
+      if (captionsToggle.checked) startCaptions();
+      else stopCaptions();
+    });
+    document.querySelector("#clearButton").addEventListener("click", () => {
+      message.value = "";
+      message.focus();
+    });
     document.querySelector("#speakButton").addEventListener("click", () => {
       const text = message.value.trim();
-      if (!text) {
-        message.focus();
-        return;
-      }
-      speakText(text);
+      if (text) speakText(text);
+      else message.focus();
     });
-    window.addEventListener("pagehide", stopCamera);
+    document.querySelector("#addButton")?.addEventListener("click", () => {
+      if (currentLetter) message.value += currentLetter;
+    });
+    document.querySelector("#autoTalk").addEventListener("change", event => {
+      if (event.target.checked && !("speechSynthesis" in window)) {
+        event.target.checked = false;
+        setStatus("Speech output is not supported in this browser", Boolean(socket));
+      }
+    });
+    window.addEventListener("pagehide", () => endMeeting(false));
+
+    const initialParams = new URLSearchParams(window.location.search);
+    roomInput.value = initialParams.get("room") || "";
   </script>
 </body>
 </html>
