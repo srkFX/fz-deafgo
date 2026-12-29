@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10111b">
+  <meta name="theme-color" content="#100b2e">
   <title>Fz-Deafgo | Camera Sign Helper</title>
   <style>
     :root {
       color-scheme: dark;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #10111b;
+      background: #100b2e;
       color: #f4f3ff;
       font-synthesis: none;
     }
@@ -20,8 +20,10 @@
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 12% 0%, #29224b 0, transparent 42rem),
-        #10111b;
+        radial-gradient(ellipse at 8% 5%, #f02ca866 0, transparent 31rem),
+        radial-gradient(ellipse at 95% 20%, #00c2ff55 0, transparent 34rem),
+        radial-gradient(ellipse at 54% 100%, #8047ff66 0, transparent 38rem),
+        #100b2e;
     }
 
     button, textarea { font: inherit; }
@@ -32,56 +34,56 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark {
       display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px;
-      background: linear-gradient(145deg, #a78bfa, #6d4ce8); font-size: 23px; font-weight: 800;
-      box-shadow: 0 8px 28px #825df744;
+      background: linear-gradient(145deg, #ff55c8, #9b5cff 58%, #31d9ff); font-size: 23px; font-weight: 800;
+      box-shadow: 0 8px 30px #b348ff66;
     }
     h1 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
-    .subtitle, .muted { color: #a6a5b9; }
+    .subtitle, .muted { color: #c0b8df; }
     .subtitle { margin: 3px 0 0; font-size: 13px; }
-    .privacy { color: #b8b3cc; font-size: 12px; }
+    .privacy { border: 1px solid #ffffff22; border-radius: 999px; padding: 8px 12px; color: #e1d9fa; background: #21183e99; font-size: 12px; }
 
     .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .85fr); gap: 18px; }
-    .card { border: 1px solid #ffffff12; border-radius: 20px; background: #191a27ed; box-shadow: 0 18px 55px #0002; }
+    .card { border: 1px solid #ffffff20; border-radius: 20px; background: linear-gradient(145deg, #211a3def, #14142beF); box-shadow: 0 18px 55px #07051666, 0 0 36px #a738ff13; backdrop-filter: blur(16px); }
     .camera-card { overflow: hidden; }
     .camera-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; }
     .camera-head h2, .panel h2 { margin: 0; font-size: 15px; }
-    .status { display: inline-flex; align-items: center; gap: 8px; color: #aaa9bb; font-size: 12px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #74738a; }
-    .status.live .dot { background: #5be0a1; box-shadow: 0 0 12px #5be0a177; }
-    .video-wrap { position: relative; display: grid; min-height: 300px; aspect-ratio: 16 / 10; place-items: center; overflow: hidden; background: #0d0e17; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: #c2bdd7; font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #8981a5; }
+    .status.live .dot { background: #41f4c1; box-shadow: 0 0 14px #41f4c1aa; }
+    .video-wrap { position: relative; display: grid; min-height: 300px; aspect-ratio: 16 / 10; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, #27144d, #0b0b20 72%); }
     video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     canvas { pointer-events: none; }
-    .placeholder { z-index: 1; max-width: 300px; padding: 24px; text-align: center; color: #aaa9bb; }
+    .placeholder { z-index: 1; max-width: 300px; padding: 24px; text-align: center; color: #c5bddf; }
     .placeholder .camera-icon { display: block; margin-bottom: 10px; font-size: 36px; }
     .placeholder p { margin: 0; font-size: 13px; line-height: 1.6; }
     .camera-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 20px 20px; }
     .button { border: 0; border-radius: 11px; padding: 11px 15px; font-weight: 650; font-size: 13px; color: white; }
-    .primary { background: #805ce8; }
-    .primary:hover { background: #906ff0; }
-    .secondary { background: #2a2b3a; }
-    .secondary:hover { background: #36374a; }
+    .primary { background: linear-gradient(110deg, #fa45bd, #9556ff 58%, #28cfff); box-shadow: 0 7px 22px #a64aff55; }
+    .primary:hover { filter: brightness(1.12) saturate(1.1); }
+    .secondary { background: linear-gradient(120deg, #34244f, #272348); border: 1px solid #ffffff20; }
+    .secondary:hover { background: linear-gradient(120deg, #4a2c69, #35306a); }
     button:disabled { cursor: not-allowed; opacity: .45; }
 
     .side { display: grid; align-content: start; gap: 18px; }
     .panel { padding: 19px; }
-    .letter { display: grid; min-height: 112px; place-items: center; margin: 14px 0; border: 1px solid #ffffff12; border-radius: 15px; background: #13141f; }
-    .letter strong { color: #c0aaff; font-size: 60px; line-height: 1; }
-    .letter small { color: #a6a5b9; font-size: 11px; }
-    .panel p { margin: 10px 0 0; color: #aaa9bb; font-size: 12px; line-height: 1.55; }
-    .text-box { width: 100%; min-height: 86px; resize: vertical; border: 1px solid #ffffff17; border-radius: 12px; padding: 12px; background: #12131e; color: #f4f3ff; outline: none; }
-    .text-box:focus { border-color: #8a6bea; }
+    .letter { display: grid; min-height: 112px; place-items: center; margin: 14px 0; border: 1px solid #e764ff44; border-radius: 15px; background: radial-gradient(ellipse at 50% 0%, #6735a844, #141329 75%); }
+    .letter strong { color: #e7aeff; text-shadow: 0 0 24px #c76bff99; font-size: 60px; line-height: 1; }
+    .letter small { color: #c0b8df; font-size: 11px; }
+    .panel p { margin: 10px 0 0; color: #c1bbd6; font-size: 12px; line-height: 1.55; }
+    .text-box { width: 100%; min-height: 86px; resize: vertical; border: 1px solid #ffffff22; border-radius: 12px; padding: 12px; background: #100f25; color: #f4f3ff; outline: none; }
+    .text-box:focus { border-color: #d35cff; box-shadow: 0 0 0 3px #d35cff25; }
     .text-actions { display: flex; gap: 9px; margin-top: 10px; }
     .text-actions .button { flex: 1; }
-    .notice { margin-top: 18px; padding: 13px 15px; border: 1px solid #d7b96735; border-radius: 13px; background: #d7b9670c; color: #d4c9a5; font-size: 12px; line-height: 1.55; }
-    footer { margin-top: 22px; color: #818094; text-align: center; font-size: 11px; }
+    .notice { margin-top: 18px; padding: 13px 15px; border: 1px solid #ffcc5c55; border-radius: 13px; background: linear-gradient(100deg, #ff9e3520, #ffdd6b0c); color: #ffe1a3; font-size: 12px; line-height: 1.55; }
+    footer { margin-top: 22px; color: #aaa2c7; text-align: center; font-size: 11px; }
     .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .contact-link { border: 1px solid #ffffff18; border-radius: 11px; padding: 9px 12px; color: #d4c5ff; background: #191a27; text-decoration: none; font-size: 12px; }
-    .contact-link:hover { border-color: #a78bfa; background: #222033; }
+    .contact-link { border: 1px solid #ffffff22; border-radius: 11px; padding: 9px 12px; color: #f1d8ff; background: linear-gradient(120deg, #3a205a, #202247); text-decoration: none; font-size: 12px; }
+    .contact-link:hover { border-color: #f069ff; background: linear-gradient(120deg, #58276e, #263b71); }
 
     @media (max-width: 760px) {
       .shell { width: min(100% - 22px, 540px); padding-top: 18px; }
       header { align-items: flex-start; }
-      .privacy { max-width: 100px; text-align: right; line-height: 1.5; }
+      .privacy { max-width: 126px; padding: 7px 10px; text-align: center; line-height: 1.5; }
       .layout { grid-template-columns: 1fr; }
       .video-wrap { min-height: 250px; }
     }
